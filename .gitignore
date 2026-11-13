@@ -1,0 +1,8 @@
+# Binari compilati
+*.exe
+dist/
+*.pdb
+# anteprima generata da make-icon.ps1
+icon-preview.png
+# configurazione dell'assistenza: può contenere password in chiaro
+CorbolSup.ini
