@@ -23,7 +23,7 @@ if exist lang for %%F in (lang\*.txt) do if /i not "%%~nF"=="_template" call set
 "%CSC%" /nologo /codepage:65001 /target:winexe /optimize+ /out:dist\CorbolSup-Setup-%VER%.exe ^
   /win32icon:corbolsup.ico /win32manifest:setup.manifest /resource:CorbolSup.exe,CorbolSup.payload ^
   /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll /r:Microsoft.CSharp.dll ^
-  Setup.cs Version.cs Lang.cs OldApp.cs %LANGRES%
+  Setup.cs Version.cs Lang.cs %LANGRES%
 if errorlevel 1 (
   echo Compilazione installer fallita.
   exit /b 1
