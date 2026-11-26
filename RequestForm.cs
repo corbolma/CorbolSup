@@ -32,6 +32,14 @@ namespace CorbolSup
         CancellationTokenSource aiCts;
         bool sending;
 
+        // Testo mandato da un'altra app Corbol: in fondo alla descrizione del problema
+        public void AddText(string text)
+        {
+            text = text.Replace("\r\n", "\n").Replace("\n", "\r\n");
+            txtProblem.Text = txtProblem.Text.Trim().Length > 0 ? txtProblem.Text.TrimEnd() + "\r\n\r\n" + text : text;
+            txtProblem.SelectionStart = txtProblem.TextLength;
+        }
+
         public RequestForm(Bitmap screenshot)
         {
             shot = screenshot;
@@ -235,7 +243,7 @@ namespace CorbolSup
         {
             if (!AiSettings.Ready) { Deliver(null, null); return; }
             var prov = AiSettings.CurrentProvider();
-            lblStatus.Text = L.F("{0} sta scrivendo la richiesta per il tecnico...", "{0} is writing the request for the technician...", prov.Name);
+            lblStatus.Text = L.F("{0} sta scrivendo la richiesta per il tecnico...", "{0} is writing the request for the technician...", ClaudeCodeProvider.DisplayNameOf(prov));
             var anon = AiSettings.Anonymize ? BuildAnon() : null;
             var req = AiRequest.Simple(AiSystem(), AiInput(anon));
             req.MaxTokens = 2000;

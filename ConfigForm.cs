@@ -161,7 +161,7 @@ namespace CorbolSup
             var p = AiSettings.CurrentProvider();
             lblAi.Text = !AiSettings.Enabled ? L.T("Spento: le richieste partono senza sintesi automatica.", "Off: requests are sent without an automatic summary.")
                        : p == null ? L.T("Acceso, ma il servizio non è configurato.", "On, but the service is not set up.")
-                       : L.F("Acceso: {0}{1}.", "On: {0}{1}.", p.Name, AiSettings.Anonymize ? L.T(", con anonimizzazione", ", with anonymization") : "");
+                       : L.F("Acceso: {0}{1}.", "On: {0}{1}.", ClaudeCodeProvider.DisplayNameOf(p), AiSettings.Anonymize ? L.T(", con anonimizzazione", ", with anonymization") : "");
         }
 
         string Value(string key) { var tb = fields[key] as TextBox; return tb != null ? tb.Text.Trim() : null; }

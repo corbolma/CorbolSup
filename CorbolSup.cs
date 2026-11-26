@@ -70,6 +70,7 @@ namespace CorbolSup
                 try { using (var s = typeof(Program).Assembly.GetManifestResourceStream("CorbolSup.corbolsup.ico")) AppIcon = new Icon(s); }
                 catch { AppIcon = SystemIcons.Application; }
                 SysMonitor.Instance.Start();   // andamento di CPU, memoria e dischi per l'analisi
+                Corbol.Link.Start("CorbolSup", L.T);   // comandi dalle altre app Corbol (CorbolLink.cs): TrayApp.StartLink
                 Application.Run(new TrayApp(cmd));
             }
         }
@@ -188,6 +189,7 @@ namespace CorbolSup
         public TrayApp(string cmd)
         {
             ui.CreateControl();
+            StartLink();
             tray.Icon = Program.AppIcon;
             tray.Text = "CorbolSup - " + L.T("Richiedi assistenza", "Request support");
             tray.ContextMenuStrip = menu;
@@ -249,6 +251,7 @@ namespace CorbolSup
                 menu.Items.Add(new ToolStripMenuItem(L.F("Richieste in attesa di invio: {0} - riprova ora", "Requests waiting to be sent: {0} - retry now", pending), null,
                     delegate { Outbox.SendPendingAsync(ui, OnOutboxSent); }));
             menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(Corbol.Link.OpenInMenu(L.T("App Corbol", "Corbol apps"), null));
             menu.Items.Add(L.T("Impostazioni...", "Settings..."), null, delegate { OpenConfig(); });
             menu.Items.Add(L.T("Informazioni su CorbolSup", "About CorbolSup"), null, delegate
             {
@@ -261,6 +264,24 @@ namespace CorbolSup
         {
             if (sent > 0)
                 tray.ShowBalloonTip(5000, Config.Title, L.F("Inviate {0} richieste rimaste in attesa.", "{0} pending requests have been sent.", sent), ToolTipIcon.Info);
+        }
+
+        // Dalle altre app Corbol: request <testo> apre una richiesta con quel testo nella descrizione (l'utente la controlla e la invia)
+        bool linkStarted;
+        void StartLink()
+        {
+            if (linkStarted) return;
+            linkStarted = true;
+            Corbol.Link.Handle("request", delegate (List<string> a)
+            {
+                OpenRequest();
+                if (request == null) throw new Exception("CorbolSup: the request window did not open");
+                string text = string.Join("\n\n", a.Where(x => x.Trim().Length > 0).ToArray());
+                if (text.Length > 0) request.AddText(text);
+                return "ok: the user reviews and sends the request";
+            });
+            Corbol.Link.Handle("show", delegate (List<string> a) { OpenRequest(); return "ok"; });
+            Corbol.Link.Ready();
         }
 
         public void OpenRequest()
