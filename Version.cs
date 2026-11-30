@@ -3,8 +3,8 @@ using System.Reflection;
 
 [assembly: AssemblyProduct("CorbolSup")]
 [assembly: AssemblyCopyright(CorbolSup.AppVersion.Copyright)]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyFileVersion("0.2.0.0")]
 
 namespace CorbolSup
 {
@@ -13,6 +13,6 @@ namespace CorbolSup
         public const string Author = "Mauro Corboli";
         public const string Copyright = "Copyright © 2026 " + Author + " - MIT License";
         public const string RepoUrl = "https://github.com/corbolma/CorbolSup";
-        public const string Text = "0.1.0";
+        public const string Text = "0.2.0";
     }
 }

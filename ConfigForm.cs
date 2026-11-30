@@ -72,7 +72,8 @@ namespace CorbolSup
             Check("sup.screenshot", L.T("Proponi di allegare una foto dello schermo", "Offer to attach a picture of the screen"), true);
 
             Section(L.T("Assistente AI", "AI assistant"));
-            lblAi = new Label { AutoSize = true, MaximumSize = new Size(420, 0), Margin = new Padding(0, 4, 0, 4) };
+            lblAi = new Label { AutoSize = true, MaximumSize = new Size(420, 0), Margin = new Padding(0, 4, 0, 4), Padding = new Padding(0, 0, 16, 0) };
+            AiWeb.Mark(lblAi);   // pallino verde con la ricerca su internet attiva (lo spazio a destra è per lui)
             var btnAi = new Button { Text = L.T("Configura assistente AI...", "Set up AI assistant..."), AutoSize = true };
             btnAi.Click += delegate { AiSettingsForm.ShowOnce(Program.AppIcon, delegate { UpdateAi(); }); };
             var hint = new Label
@@ -161,7 +162,9 @@ namespace CorbolSup
             var p = AiSettings.CurrentProvider();
             lblAi.Text = !AiSettings.Enabled ? L.T("Spento: le richieste partono senza sintesi automatica.", "Off: requests are sent without an automatic summary.")
                        : p == null ? L.T("Acceso, ma il servizio non è configurato.", "On, but the service is not set up.")
-                       : L.F("Acceso: {0}{1}.", "On: {0}{1}.", ClaudeCodeProvider.DisplayNameOf(p), AiSettings.Anonymize ? L.T(", con anonimizzazione", ", with anonymization") : "");
+                       : L.F("Acceso: {0}{1}.", "On: {0}{1}.", ClaudeCodeProvider.DisplayNameOf(p), AiSettings.Anonymize ? L.T(", con anonimizzazione", ", with anonymization") : "")
+                         + (AiSettings.WebActive ? " " + L.T("Può cercare su internet.", "Can search the internet.") : "");
+            lblAi.Invalidate();
         }
 
         string Value(string key) { var tb = fields[key] as TextBox; return tb != null ? tb.Text.Trim() : null; }

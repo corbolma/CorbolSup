@@ -249,6 +249,14 @@ namespace CorbolSup
             req.MaxTokens = 2000;
             var cts = aiCts = new CancellationTokenSource();
             cts.CancelAfter(TimeSpan.FromSeconds(150));
+            var ccp = prov as ClaudeCodeProvider;
+            if (ccp != null && ccp.Web)   // ricerche su internet: si vedono nella riga di stato
+                ccp.ToolUse = use =>
+                {
+                    string note = AiWeb.Note(use);
+                    if (anon != null) note = anon.Restore(note);
+                    Ui(delegate { if (aiCts == cts) lblStatus.Text = note; });
+                };
             new Thread(delegate ()
             {
                 AiResult res;
