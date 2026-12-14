@@ -54,6 +54,8 @@ CorbolSup.exe /exit      chiude l'app
 
 ## Privacy
 
+**Assistente IA e dati personali.** Verso i servizi in rete (Claude, Claude Code, OpenAI, Mistral...) nome del PC e dell'utente, email, telefoni, IBAN, codici fiscali e chiavi partono come segnaposti e tornano veri solo sul PC. Con **Stesse impostazioni in tutte le app Corbol** servizio, chiavi, modelli e dati personali sono in comune con le altre app (`%APPDATA%\Corbol\ai.txt`, chiavi cifrate); si possono scegliere anche da CorbolSuite, pulsante **Assistente IA**. Se l'assistente è configurato in `CorbolSup.ini` (dall'assistenza), valgono sempre quelle impostazioni.
+
 CorbolSup non raccoglie dati per conto suo. Le connessioni sono: i controlli di rete quando il cliente apre la finestra (ping al router e a `1.1.1.1` / `8.8.8.8`, una richiesta DNS, `www.msftconnecttest.com` e `www.cloudflare.com/cdn-cgi/trace`), l'invio della richiesta all'indirizzo configurato, e l'assistente AI scelto, solo se attivo e solo all'invio. L'andamento delle risorse resta sul PC (`%APPDATA%\CorbolSup\history.csv`, 7 giorni).
 
 ## Compilazione
@@ -69,3 +71,7 @@ L'analisi del PC, l'assistente AI e la diagnosi di rete vengono da [CorbolSys](h
 **CorbolSup** is the app IT support installs on customers' PCs: a lifebuoy icon next to the clock. When something goes wrong, the customer clicks it, describes the problem in their own words and presses **Send request**. IT support receives a complete email: who is asking, which PC, the description, the result of automatic network and PC checks, the full technical report and a screenshot. An optional AI assistant (Claude API, OpenAI-compatible service or a local model; data anonymized by default) writes a subject and a summary for the technician.
 
 Requests are sent through an SMTP server (STARTTLS, port 587; failed sends are queued and retried every 5 minutes), or through the PC's mail program, or saved to a desktop folder as a last resort. Configure it once from **Settings...**, then **Export CorbolSup.ini...** and place the file next to `CorbolSup-Setup.exe` to install the same configuration on every PC. MIT License.
+
+### AI assistant and personal data
+
+**AI assistant and personal data.** Towards online services (Claude, Claude Code, OpenAI, Mistral...) the PC and user name, emails, phone numbers, IBANs, tax codes and keys leave as placeholders and come back real only on this PC. With **Same settings in all Corbol apps** service, keys, models and personal data are shared with the other apps (`%APPDATA%\Corbol\ai.txt`, keys encrypted); they can also be chosen from CorbolSuite, **AI assistant** button. If the assistant is configured in `CorbolSup.ini` (by support), those settings always apply.
