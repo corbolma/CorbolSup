@@ -24,7 +24,7 @@ L'installer copia `CorbolSup.ini` nella cartella dell'app e CorbolSup lo legge a
 
 `CorbolSup.ini` può contenere **password e chiavi in chiaro** (l'esportazione chiede se includerle): tienilo al sicuro e non lasciarlo nelle cartelle condivise dopo l'installazione.
 
-In silenzio l'installer attiva l'avvio con Windows e poi avvia l'app. Codici di uscita: `0` riuscito, `3` versione installata più recente (si forza con `/force`), `2` errore.
+In silenzio l'installer mantiene l'avvio con Windows di un'installazione precedente (alla prima lo attiva) e poi riapre solo l'icona vicino all'orologio, senza la finestra della richiesta: così anche un aggiornamento da CorbolSuite non disturba il cliente. Codici di uscita: `0` riuscito, `3` versione installata più recente (si forza con `/force`), `2` errore.
 
 ## Aggiornare
 Avvia il nuovo installer: riconosce la versione installata, chiude CorbolSup e lo aggiorna. Impostazioni e richieste in coda restano. Se accanto c'è un `CorbolSup.ini`, sostituisce quello installato.

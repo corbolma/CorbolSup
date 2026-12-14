@@ -24,7 +24,7 @@ The installer copies `CorbolSup.ini` into the app folder and CorbolSup reads it 
 
 `CorbolSup.ini` may contain **passwords and keys in plain text** (the export asks whether to include them): keep it safe and do not leave it in shared folders after the installation.
 
-When silent, the installer turns on starting with Windows and then launches the app. Exit codes: `0` success, `3` a newer version is installed (force with `/force`), `2` error.
+When silent, the installer keeps the start-with-Windows choice of a previous installation (turns it on the first time) and then reopens just the icon next to the clock, without the request window: this way an update from CorbolSuite does not disturb the customer. Exit codes: `0` success, `3` a newer version is installed (force with `/force`), `2` error.
 
 ## Update
 Run the new installer: it recognizes the installed version, closes CorbolSup and updates it. Settings and queued requests are kept. If a `CorbolSup.ini` sits next to it, it replaces the installed one.
