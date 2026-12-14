@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
+using Corbol;
 
 namespace CorbolSup
 {
@@ -243,13 +244,13 @@ namespace CorbolSup
         {
             if (!AiSettings.Ready) { Deliver(null, null); return; }
             var prov = AiSettings.CurrentProvider();
-            lblStatus.Text = L.F("{0} sta scrivendo la richiesta per il tecnico...", "{0} is writing the request for the technician...", ClaudeCodeProvider.DisplayNameOf(prov));
+            lblStatus.Text = L.F("{0} sta scrivendo la richiesta per il tecnico...", "{0} is writing the request for the technician...", AiCore.DisplayName(prov));
             var anon = AiSettings.Anonymize ? BuildAnon() : null;
             var req = AiRequest.Simple(AiSystem(), AiInput(anon));
             req.MaxTokens = 2000;
             var cts = aiCts = new CancellationTokenSource();
             cts.CancelAfter(TimeSpan.FromSeconds(150));
-            var ccp = prov as ClaudeCodeProvider;
+            var ccp = prov as ClaudeCodeEngine;
             if (ccp != null && ccp.Web)   // ricerche su internet: si vedono nella riga di stato
                 ccp.ToolUse = use =>
                 {
@@ -454,7 +455,7 @@ namespace CorbolSup
 
         Anonymizer BuildAnon()
         {
-            var a = new Anonymizer();
+            var a = AiSettings.NewAnonymizer();
             a.Add(Environment.MachineName, "PC");
             a.Add(pc.Domain, "DOMAIN");
             try { a.Add(Environment.UserName, "USER"); } catch { }

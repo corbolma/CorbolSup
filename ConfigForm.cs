@@ -11,6 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
+using Corbol;
 
 namespace CorbolSup
 {
@@ -162,7 +163,7 @@ namespace CorbolSup
             var p = AiSettings.CurrentProvider();
             lblAi.Text = !AiSettings.Enabled ? L.T("Spento: le richieste partono senza sintesi automatica.", "Off: requests are sent without an automatic summary.")
                        : p == null ? L.T("Acceso, ma il servizio non è configurato.", "On, but the service is not set up.")
-                       : L.F("Acceso: {0}{1}.", "On: {0}{1}.", ClaudeCodeProvider.DisplayNameOf(p), AiSettings.Anonymize ? L.T(", con anonimizzazione", ", with anonymization") : "")
+                       : L.F("Acceso: {0}{1}.", "On: {0}{1}.", AiCore.DisplayName(p), AiSettings.Anonymize ? L.T(", con anonimizzazione", ", with anonymization") : "")
                          + (AiSettings.WebActive ? " " + L.T("Può cercare su internet.", "Can search the internet.") : "");
             lblAi.Invalidate();
         }
