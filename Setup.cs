@@ -1,7 +1,8 @@
 // Installer di CorbolSup: un solo exe che contiene CorbolSup.exe.
 // Installa per l'utente corrente (nessun permesso di amministratore) in %LOCALAPPDATA%\Programs\CorbolSup.
 //   CorbolSup-Setup.exe              -> finestra di installazione / aggiornamento
-//   CorbolSup-Setup.exe /silent      -> installazione silenziosa (avvio con Windows attivo, poi avvia l'app)
+//   CorbolSup-Setup.exe /silent      -> installazione silenziosa (avvio con Windows come prima, poi riapre solo l'icona:
+//                                       così un aggiornamento da CorbolSuite non apre la finestra della richiesta)
 //   Uninstall.exe /uninstall     -> disinstallazione (registrata in Impostazioni > App)
 // Se accanto all'installer c'è CorbolSup.ini (configurazione preparata dall'assistenza: destinatario, server di posta,
 // cliente...), viene copiato nella cartella dell'app e CorbolSup lo usa a ogni avvio.
@@ -38,7 +39,7 @@ namespace CorbolSup.Setup
                     // In silenzioso non si torna mai a una versione più vecchia, salvo /force.
                     var inst = Installer.InstalledVersion();
                     if (inst != null && inst > Installer.Current && !has("/force")) return 3;
-                    Installer.Install(Installer.StartupEnabled(), Installer.DesktopShortcutExists(), true);
+                    Installer.Install(Installer.StartupEnabled(), Installer.DesktopShortcutExists(), true, "/tray");
                     return 0;
                 }
                 Application.Run(new SetupForm());
@@ -126,7 +127,7 @@ namespace CorbolSup.Setup
                 try { p.Kill(); p.WaitForExit(3000); } catch { }
         }
 
-        public static void Install(bool startup, bool desktop, bool launch)
+        public static void Install(bool startup, bool desktop, bool launch, string launchArgs = "")
         {
             CloseRunning();
             Directory.CreateDirectory(InstallDir);
@@ -174,7 +175,7 @@ namespace CorbolSup.Setup
                 k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
             }
 
-            if (launch) Process.Start(new ProcessStartInfo(ExePath) { WorkingDirectory = InstallDir });
+            if (launch) Process.Start(new ProcessStartInfo(ExePath, launchArgs) { WorkingDirectory = InstallDir });
         }
 
         public static bool Uninstall(bool silent)
