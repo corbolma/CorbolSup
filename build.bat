@@ -16,7 +16,7 @@ if exist lang for %%F in (lang\*.txt) do if /i not "%%~nF"=="_template" call set
   /win32icon:corbolsup.ico /resource:corbolsup.ico,CorbolSup.corbolsup.ico ^
   /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll /r:System.Web.Extensions.dll /r:System.Security.dll ^
   /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Management.dll ^
-  CorbolSup.cs RequestForm.cs ConfigForm.cs Mailer.cs NetDiag.cs SysMonitor.cs Analysis.cs Ai.cs AiLocal.cs AiSettingsForm.cs Version.cs Lang.cs CorbolLink.cs CorbolAi.cs %LANGRES%
+  CorbolSup.cs RequestForm.cs ConfigForm.cs Mailer.cs NetDiag.cs SysMonitor.cs Analysis.cs Ai.cs AiLocal.cs CorbolAiForm.cs AiHost.cs Version.cs Lang.cs CorbolLink.cs CorbolAi.cs %LANGRES%
 if errorlevel 1 (
   echo Compilazione fallita.
   exit /b 1

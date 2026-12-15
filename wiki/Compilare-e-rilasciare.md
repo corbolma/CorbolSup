@@ -13,7 +13,7 @@ Non serve Visual Studio né l'SDK .NET: si usa il compilatore C# di .NET Framewo
 | `Mailer.cs` | invio via SMTP, programma di posta del PC o cartella sul desktop |
 | `NetDiag.cs` | controlli di rete (da [CorbolIp](https://github.com/corbolma/CorbolIp)) |
 | `Analysis.cs`, `SysMonitor.cs` | analisi del PC e andamento delle risorse (da [CorbolSys](https://github.com/corbolma/CorbolSys)) |
-| `Ai.cs`, `AiSettingsForm.cs`, `AiLocal.cs` | impostazioni dell'assistente, finestra dei servizi, assistente locale |
+| `Ai.cs`, `AiHost.cs`, `AiLocal.cs` | impostazioni dell'assistente, finestra dei servizi (`CorbolAiForm.cs`, comune a tutte le app Corbol), assistente locale |
 | `CorbolAi.cs` | motore IA comune a tutte le app Corbol (**file condiviso**, va tenuto identico) |
 | `CorbolLink.cs` | collegamento tra le app Corbol (**file condiviso**, va tenuto identico) |
 | `Setup.cs` | l'installer, che contiene `CorbolSup.exe` come risorsa |

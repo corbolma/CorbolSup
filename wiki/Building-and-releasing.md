@@ -13,7 +13,7 @@ No Visual Studio or .NET SDK needed: the C# compiler of .NET Framework 4.x inclu
 | `Mailer.cs` | sending via SMTP, the PC's mail program or a desktop folder |
 | `NetDiag.cs` | network checks (from [CorbolIp](https://github.com/corbolma/CorbolIp)) |
 | `Analysis.cs`, `SysMonitor.cs` | PC analysis and resource history (from [CorbolSys](https://github.com/corbolma/CorbolSys)) |
-| `Ai.cs`, `AiSettingsForm.cs`, `AiLocal.cs` | assistant settings, services window, local assistant |
+| `Ai.cs`, `AiHost.cs`, `AiLocal.cs` | assistant settings, services window (`CorbolAiForm.cs`, shared by all Corbol apps), local assistant |
 | `CorbolAi.cs` | AI engine shared by all Corbol apps (**shared file**, keep it identical) |
 | `CorbolLink.cs` | link between the Corbol apps (**shared file**, keep it identical) |
 | `Setup.cs` | the installer, which holds `CorbolSup.exe` as a resource |

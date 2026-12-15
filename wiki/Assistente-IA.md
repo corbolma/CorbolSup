@@ -9,7 +9,7 @@ L'assistente è **facoltativo e spento di default**. Quando è acceso, all'invio
 L'email all'assistenza contiene comunque tutti i dati veri e il report completo: la sintesi è un aiuto in più, non sostituisce niente. La sintesi è segnata *da verificare*. Se l'assistente non risponde, la richiesta parte lo stesso, senza sintesi, con il motivo scritto nell'email.
 
 ## Servizi
-Impostazioni → **Configura assistente AI...** → spunta **Usa l'assistente AI nell'analisi del sistema** e scegli:
+Impostazioni → **Configura assistente AI...** → spunta **Usa l'assistente IA nell'analisi del sistema** e scegli:
 
 | Servizio | Cosa serve |
 |---|---|
