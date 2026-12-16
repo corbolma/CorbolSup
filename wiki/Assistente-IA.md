@@ -32,3 +32,8 @@ Se l'assistenza ha messo le impostazioni dell'assistente in `CorbolSup.ini`, val
 
 ## Cosa viene inviato
 Solo all'invio della richiesta, e solo se l'assistente è acceso: la descrizione del cliente e l'esito dei controlli, con i dati personali come segnaposti. La foto dello schermo **non** va all'assistente. **Cosa viene inviato**, nella finestra della richiesta, mostra il testo esatto.
+
+## Memoria (tutte le app Corbol)
+*Dalla 0.4.1.* Nelle impostazioni dell'assistente la casella **Ricorda le risposte e riusale senza richiederle all'IA** accende o spegne la memoria. È una sola per tutte le app e tutti i servizi, ed è accesa all'inizio.
+
+Per ora la usa soltanto la scheda Lisp di **CorbolPrompt**, con `(know "domanda")`: CorbolSup non salva e non riusa risposte. Le risposte restano su questo PC, in file leggibili (`%LOCALAPPDATA%\Corbol\brain`); password e chiavi riconosciute non si salvano. Spegnerla non cancella niente. Vedi [la memoria](https://github.com/corbolma/CorbolPrompt/wiki/Lisp#la-memoria) nella wiki di CorbolPrompt.

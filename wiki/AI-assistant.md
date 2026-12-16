@@ -32,3 +32,8 @@ If IT support put the assistant settings in `CorbolSup.ini`, those always apply 
 
 ## What is sent
 Only when the request is sent, and only if the assistant is on: the customer's description and the result of the checks, with personal data as placeholders. The screenshot does **not** go to the assistant. **What is sent**, in the request window, shows the exact text.
+
+## Memory (all Corbol apps)
+*Since 0.4.1.* In the assistant settings the box **Remember the answers and reuse them without asking the AI again** turns the memory on or off. There is one switch for all the apps and services, and it is on at first.
+
+For now only **CorbolPrompt**'s Lisp tab uses it, with `(know "question")`: CorbolSup neither saves nor reuses answers. The answers stay on this PC, in readable files (`%LOCALAPPDATA%\Corbol\brain`); recognized passwords and keys are not saved. Turning it off deletes nothing. See [the memory](https://github.com/corbolma/CorbolPrompt/wiki/Lisp-guide#the-memory) in CorbolPrompt's wiki.
